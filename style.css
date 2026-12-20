@@ -1,0 +1,217 @@
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    color: white;
+
+    background:
+        radial-gradient(circle at top, #8b0000, #210000 70%);
+    overflow-x: hidden;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 90%;
+    max-width: 600px;
+    padding: 40px 25px;
+    text-align: center;
+
+    background: rgba(80, 0, 0, 0.75);
+    border: 2px solid gold;
+    border-radius: 20px;
+
+    box-shadow: 0 0 30px gold;
+}
+
+/* CHRISTMAS HEADING */
+h1 {
+    color: gold;
+    font-size: 38px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 15px orange;
+}
+
+/* LOVE MESSAGE */
+.message {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* BUTTON DESIGN */
+button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 15px auto;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(45deg,
+            gold,
+            orange);
+
+    color: #500000;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px gold;
+}
+
+/* SURPRISE MESSAGE */
+#surpriseMessage {
+    display: none;
+    margin: 25px 0;
+    padding: 20px;
+
+    color: gold;
+    font-size: 22px;
+    line-height: 1.6;
+
+    border: 1px dashed gold;
+    border-radius: 15px;
+}
+
+/* MOBILE DESIGN */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 29px;
+    }
+
+    .message {
+        font-size: 16px;
+    }
+
+    .container {
+        padding: 30px 18px;
+    }
+
+
+    /* CHRISTMAS MAGIC POPUP */
+    .welcome-popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.5);
+
+        width: 85%;
+        max-width: 350px;
+        padding: 30px 20px;
+
+        text-align: center;
+        background: linear-gradient(135deg, #650000, #b00000);
+
+        border: 2px solid gold;
+        border-radius: 20px;
+
+        box-shadow: 0 0 35px gold;
+
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .welcome-popup.show {
+        animation: popupAppear 0.7s forwards;
+    }
+
+    .star {
+        font-size: 55px;
+        animation: starGlow 1s infinite alternate;
+    }
+
+    .welcome-popup h2 {
+        color: gold;
+        margin: 15px 0;
+    }
+
+    .welcome-popup p {
+        line-height: 1.6;
+    }
+
+    @keyframes popupAppear {
+        to {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+
+    @keyframes starGlow {
+        from {
+            transform: scale(1);
+            filter: drop-shadow(0 0 5px gold);
+        }
+
+        to {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 20px gold);
+        }
+    }
+}
+
+
+/* FALLING SNOW AND FLOATING HEARTS */
+
+#christmasEffects {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.snowflake,
+.floating-heart {
+    position: absolute;
+    top: -30px;
+    animation: fallDown linear infinite;
+}
+
+.snowflake {
+    color: white;
+    font-size: 18px;
+    text-shadow: 0 0 10px white;
+}
+
+.floating-heart {
+    font-size: 22px;
+    animation-name: heartFloat;
+}
+
+@keyframes fallDown {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
